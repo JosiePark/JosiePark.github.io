@@ -7,7 +7,7 @@
 
 # Site Settings
 locale                   : "en-US"
-title                    : "Josie Park / Climate Data Scientist"
+title                    : "Josie Park / Lead Data Scientist"
 title_separator          : "-"
 name                     : &name "Josie Park"
 description              : &description "A Data Scientist with a Mathematics background and PhD in Ocean Modelling"

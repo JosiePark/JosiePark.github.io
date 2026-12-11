@@ -7,7 +7,7 @@ author_profile: true
 
 {% include base_path %}
 
-## Lagrangian Transport in an Idealised Oceanic Meandering Jet
+## Lagrangian Transport in an Idealised Meandering Oceanic Jet
 
 *PhD in Applied Mathematics, Imperial College London (Mathematics of Planet Earth CDT), 2016 – 2020. Supervised by Prof. Pavel Berloff.*
 

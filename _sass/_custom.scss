@@ -1,0 +1,341 @@
+/* ==========================================================================
+   CUSTOM STYLING
+   Ocean-inspired colour scheme layered on top of the base theme.
+   ========================================================================== */
+
+/* Base
+   ========================================================================== */
+
+html,
+body {
+  background-color: #fbfcfd;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration-color: rgba($link-color, 0.35);
+  text-underline-offset: 0.15em;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: $primary-color;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  color: mix($primary-color, $accent-color, 70%);
+}
+
+hr {
+  height: 3px;
+  border: 0;
+  background: linear-gradient(90deg, $primary-color, $accent-color, rgba($accent-color, 0));
+  border-radius: 2px;
+  margin: 2.5em 0;
+}
+
+::selection {
+  background: rgba($accent-color, 0.25);
+}
+
+/* Masthead (top navigation bar)
+   ========================================================================== */
+
+.masthead {
+  background: linear-gradient(120deg, $primary-color 0%, #134074 60%, #0f6e73 100%);
+  border-bottom: 0;
+  box-shadow: 0 2px 12px rgba($primary-color, 0.25);
+}
+
+.greedy-nav {
+  background: transparent;
+
+  a {
+    font-weight: 500;
+  }
+
+  .visible-links a:before {
+    background: $accent-color;
+    border-radius: 2px;
+  }
+
+  button {
+    background-color: $accent-color;
+    border-radius: 4px;
+  }
+
+  /* The overflow menu on small screens sits on a white panel */
+  .hidden-links {
+    a {
+      color: $primary-color;
+
+      &:hover {
+        color: $accent-color;
+      }
+    }
+  }
+}
+
+.masthead__menu-item--lg a {
+  font-family: $header-font-family;
+  font-size: 1.15em;
+  letter-spacing: 0.01em;
+}
+
+/* Sidebar / author profile
+   ========================================================================== */
+
+.author__avatar img {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center 20%;
+  padding: 0;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 3px $accent-color, 0 6px 18px rgba($primary-color, 0.2);
+}
+
+.author__name {
+  color: $primary-color;
+  font-family: $header-font-family;
+}
+
+.author__bio {
+  color: $accent-color;
+  font-weight: 500;
+}
+
+.author__urls {
+  a {
+    color: $text-color;
+
+    &:hover {
+      color: $accent-color;
+    }
+  }
+
+  .fa, .fas, .fab, .ai {
+    color: $accent-color;
+  }
+}
+
+/* Page content
+   ========================================================================== */
+
+.page__title {
+  position: relative;
+  padding-bottom: 0.4em;
+  margin-bottom: 0.8em;
+  color: $primary-color;
+
+  &:after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 3.5em;
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, $accent-color, rgba($accent-color, 0.2));
+  }
+}
+
+/* Main section headings get a soft teal marker */
+.page__content h2,
+.archive > h2 {
+  padding-left: 0.6em;
+  border-left: 4px solid $accent-color;
+}
+
+/* Keep the CV's top-level headings (rendered as h1 by "====" underlines) on brand */
+.page__content h1,
+.archive > h1:not(.page__title) {
+  color: $primary-color;
+  padding-bottom: 0.25em;
+  border-bottom: 2px solid $accent-light;
+}
+
+blockquote {
+  border-left-color: $accent-color;
+  background: $accent-light;
+  padding: 0.75em 1em;
+  border-radius: 0 6px 6px 0;
+}
+
+/* Figures and images
+   ========================================================================== */
+
+.page__content figure,
+.archive figure {
+  margin: 2em 0;
+  padding: 0.75em;
+  background: #fff;
+  border: 1px solid rgba($primary-color, 0.08);
+  border-radius: 10px;
+  box-shadow: 0 4px 18px rgba($primary-color, 0.08);
+
+  img {
+    border-radius: 6px;
+  }
+
+  figcaption {
+    margin-top: 0.6em;
+    padding: 0 0.25em;
+    color: lighten($text-color, 20%);
+    font-size: $type-size-6;
+    line-height: 1.5;
+  }
+}
+
+/* Buttons and notices
+   ========================================================================== */
+
+.btn--inverse,
+.btn {
+  border-radius: 6px;
+}
+
+.btn--primary {
+  background-color: $accent-color;
+
+  &:hover {
+    background-color: darken($accent-color, 8%);
+  }
+}
+
+/* Archive listings (blog, portfolio, publications)
+   ========================================================================== */
+
+.archive__item-title a {
+  color: $primary-color;
+
+  &:hover {
+    color: $accent-color;
+  }
+}
+
+.list__item .archive__item {
+  padding-bottom: 1em;
+  border-bottom: 1px solid rgba($primary-color, 0.08);
+}
+
+/* Footer
+   ========================================================================== */
+
+.page__footer {
+  background: $primary-color;
+  border-top: 0;
+  color: rgba(#fff, 0.75);
+
+  a:hover {
+    color: #8fe3d8;
+  }
+
+  .page__footer-follow .fa,
+  .page__footer-follow .fab,
+  .page__footer-follow .fas {
+    color: #8fe3d8;
+  }
+}
+
+/* CV page
+   ========================================================================== */
+
+/* Section headings (Work Experience, Education) */
+.archive > h2#work-experience,
+.archive > h2#education {
+  margin-top: 1.5em;
+  padding: 0.45em 0.8em;
+  border-left: 0;
+  border-radius: 8px;
+  color: #fff;
+  font-size: $type-size-4;
+  background: linear-gradient(110deg, $primary-color 0%, #134074 55%, $accent-color 100%);
+}
+
+/* One card per role or qualification */
+.cv-entry {
+  position: relative;
+  margin: 1.25em 0;
+  padding: 1.1em 1.4em 0.6em 1.6em;
+  background: #fff;
+  border: 1px solid rgba($primary-color, 0.08);
+  border-left: 4px solid $accent-color;
+  border-radius: 8px;
+  box-shadow: 0 3px 14px rgba($primary-color, 0.06);
+
+  h3 {
+    margin: 0 0 0.2em;
+    color: $primary-color;
+    font-size: $type-size-4;
+  }
+
+  ul {
+    margin-top: 0.5em;
+  }
+
+  li {
+    margin-bottom: 0.35em;
+    font-size: 0.95em;
+  }
+
+  li::marker {
+    color: $accent-color;
+  }
+}
+
+/* Organisation and dates line */
+.cv-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25em 1em;
+  margin: 0 0 0.75em;
+  font-size: 0.95em;
+
+  .cv-org {
+    color: mix($primary-color, $accent-color, 55%);
+    font-weight: 600;
+  }
+
+  .cv-date {
+    padding: 0.1em 0.7em;
+    border-radius: 999px;
+    background: $accent-light;
+    color: darken($accent-color, 12%);
+    font-size: 0.85em;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+}
+
+/* Role highlight, e.g. "Climate Risk Modelling Technical Lead" */
+.cv-tag {
+  display: inline-block;
+  margin: 0 0 0.6em;
+  padding: 0.2em 0.75em;
+  border-radius: 6px;
+  background: rgba($primary-color, 0.07);
+  color: $primary-color;
+  font-size: 0.9em;
+  font-weight: 600;
+}
+
+/* Thesis titles in the Education section */
+.cv-thesis {
+  margin: 0 0 0.75em;
+  color: $text-color;
+  font-style: italic;
+
+  strong {
+    color: $accent-color;
+    font-style: normal;
+  }
+}
