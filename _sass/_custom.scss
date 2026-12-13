@@ -8,7 +8,7 @@
 
 html,
 body {
-  background-color: $off-white;
+  background-color: $page-background;
 }
 
 body {
@@ -31,7 +31,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 h3 {
-  color: mix($primary-color, $ash, 80%);
+  color: $subheading-color;
 }
 
 hr {
@@ -50,7 +50,7 @@ hr {
    ========================================================================== */
 
 .masthead {
-  background: linear-gradient(120deg, darken($primary-color, 6%) 0%, $primary-color 55%, mix($primary-color, $lavender, 60%) 100%);
+  background: linear-gradient(120deg, darken($primary-color, 6%) 0%, $primary-color 55%, $gradient-end 100%);
   border-bottom: 0;
   box-shadow: 0 2px 12px rgba($primary-color, 0.25);
 }
@@ -235,13 +235,13 @@ blockquote {
   color: rgba(#fff, 0.75);
 
   a:hover {
-    color: $dusty-pink;
+    color: $hover-highlight;
   }
 
   .page__footer-follow .fa,
   .page__footer-follow .fab,
   .page__footer-follow .fas {
-    color: $dusty-pink;
+    color: $hover-highlight;
   }
 }
 
@@ -257,7 +257,7 @@ blockquote {
   border-radius: 8px;
   color: #fff;
   font-size: $type-size-4;
-  background: linear-gradient(110deg, $primary-color 0%, mix($primary-color, $lavender, 55%) 100%);
+  background: linear-gradient(110deg, $primary-color 0%, $gradient-end 100%);
 }
 
 /* One card per role or qualification */
@@ -308,8 +308,8 @@ blockquote {
   .cv-date {
     padding: 0.1em 0.7em;
     border-radius: 999px;
-    background: $lavender-light;
-    color: darken($primary-color, 8%);
+    background: $date-label-background;
+    color: $date-label-text;
     font-size: 0.85em;
     font-weight: 600;
     white-space: nowrap;

@@ -57,22 +57,32 @@ $body-color                 : #fff;
 $background-color           : #fff;
 $code-background-color      : #fafafa;
 $code-background-color-dark : $light-gray;
-$text-color                 : #2b3440;
+$text-color                 : #2b2226; // ink, from the no-black-boxes palette
 $border-color               : $lighter-gray;
 
-/* "Sapphire ash morning" palette (Figma website colour scheme 31) */
-$sapphire                   : #35627A;
-$dusty-pink                 : #E5AEA9;
-$terracotta                 : #B46258;
-$lavender                   : #A6A9D0;
-$off-white                  : #F5F5F5;
-$ash                        : #8E9A98;
+/* Palette shared with the no-black-boxes notes site
+   (github.com/JosiePark/no-black-boxes, src/noblackbox/plotting.py) */
+$rose-deep                  : #9d3d62; // links and headings
+$rose                       : #d26088;
+$rose-tint                  : #fce8ef;
+$blush                      : #fbf3f5;
+$ink                        : #2b2226;
+$muted                      : #6b5e63;
+$grid                       : #ece4e6;
+$cornflower                 : #4493d0;
+$cornflower-tint            : #e8f2fb;
 
-$primary-color              : $sapphire;
-$accent-color               : $terracotta;
-$accent-dark                : #9a4d44; // darker terracotta, readable as text
-$accent-light               : mix(#fff, $dusty-pink, 55%);
-$lavender-light             : mix(#fff, $lavender, 65%);
+/* Roles: change these to re-colour the site */
+$primary-color              : $rose-deep;
+$accent-color               : $rose;
+$accent-dark                : $rose-deep;      // accent colour used for text
+$accent-light               : $rose-tint;
+$page-background            : $blush;
+$gradient-end               : $rose;           // right-hand end of header and CV banners
+$hover-highlight            : $rose-tint;      // link hover on dark backgrounds
+$subheading-color           : mix($rose-deep, $muted, 80%);
+$date-label-background      : $cornflower-tint;
+$date-label-text            : darken($cornflower, 18%);
 $success-color              : #62c462;
 $warning-color              : #f89406;
 $danger-color               : #ee5f5b;
@@ -106,7 +116,7 @@ $link-color                 : $accent-dark;
 $link-color-hover           : mix(#000, $link-color, 25%);
 $link-color-visited         : mix(#fff, $link-color, 25%);
 $masthead-link-color        : #ffffff;
-$masthead-link-color-hover  : $dusty-pink;
+$masthead-link-color-hover  : $hover-highlight;
 
 
 /*
