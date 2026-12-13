@@ -8,7 +8,7 @@
 
 html,
 body {
-  background-color: #fbfcfd;
+  background-color: $off-white;
 }
 
 body {
@@ -31,7 +31,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 h3 {
-  color: mix($primary-color, $accent-color, 70%);
+  color: mix($primary-color, $ash, 80%);
 }
 
 hr {
@@ -50,7 +50,7 @@ hr {
    ========================================================================== */
 
 .masthead {
-  background: linear-gradient(120deg, $primary-color 0%, #134074 60%, #0f6e73 100%);
+  background: linear-gradient(120deg, darken($primary-color, 6%) 0%, $primary-color 55%, mix($primary-color, $lavender, 60%) 100%);
   border-bottom: 0;
   box-shadow: 0 2px 12px rgba($primary-color, 0.25);
 }
@@ -78,7 +78,7 @@ hr {
       color: $primary-color;
 
       &:hover {
-        color: $accent-color;
+        color: $accent-dark;
       }
     }
   }
@@ -108,7 +108,7 @@ hr {
 }
 
 .author__bio {
-  color: $accent-color;
+  color: $accent-dark;
   font-weight: 500;
 }
 
@@ -235,13 +235,13 @@ blockquote {
   color: rgba(#fff, 0.75);
 
   a:hover {
-    color: #8fe3d8;
+    color: $dusty-pink;
   }
 
   .page__footer-follow .fa,
   .page__footer-follow .fab,
   .page__footer-follow .fas {
-    color: #8fe3d8;
+    color: $dusty-pink;
   }
 }
 
@@ -257,7 +257,7 @@ blockquote {
   border-radius: 8px;
   color: #fff;
   font-size: $type-size-4;
-  background: linear-gradient(110deg, $primary-color 0%, #134074 55%, $accent-color 100%);
+  background: linear-gradient(110deg, $primary-color 0%, mix($primary-color, $lavender, 55%) 100%);
 }
 
 /* One card per role or qualification */
@@ -301,15 +301,15 @@ blockquote {
   font-size: 0.95em;
 
   .cv-org {
-    color: mix($primary-color, $accent-color, 55%);
+    color: $primary-color;
     font-weight: 600;
   }
 
   .cv-date {
     padding: 0.1em 0.7em;
     border-radius: 999px;
-    background: $accent-light;
-    color: darken($accent-color, 12%);
+    background: $lavender-light;
+    color: darken($primary-color, 8%);
     font-size: 0.85em;
     font-weight: 600;
     white-space: nowrap;
@@ -335,7 +335,7 @@ blockquote {
   font-style: italic;
 
   strong {
-    color: $accent-color;
+    color: $accent-dark;
     font-style: normal;
   }
 }
