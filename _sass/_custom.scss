@@ -340,3 +340,394 @@ blockquote {
     font-style: normal;
   }
 }
+
+/* Light / dark toggle in the masthead
+   ========================================================================== */
+
+/* Leave room on the right of the nav for the toggle, so the greedy nav's
+   overflow measurement doesn't run under it. */
+.masthead__inner-wrap {
+  position: relative;
+}
+
+.masthead__menu {
+  margin-right: 2.75rem;
+}
+
+.theme-toggle {
+  position: absolute;
+  top: 50%;
+  right: 1em;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  padding: 0;
+  border: 1px solid rgba($header-text, 0.25);
+  border-radius: 50%;
+  background: rgba(#fff, 0.35);
+  color: $header-text;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    background: rgba(#fff, 0.6);
+    color: $plaster-deep;
+  }
+
+  svg {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  /* Show the moon in light mode (switch to dark), the sun in dark mode */
+  .theme-toggle__sun {
+    display: none;
+  }
+}
+
+/* Dark mode
+   Follows the device setting unless the visitor picks one with the toggle,
+   which sets data-theme on <html> (see _includes/head/custom.html).
+   ========================================================================== */
+
+@mixin dark-theme {
+  color-scheme: dark;
+
+  &,
+  body {
+    background-color: $dark-background;
+  }
+
+  body,
+  .cv-thesis,
+  .author__urls a,
+  label,
+  form legend {
+    color: $dark-text;
+  }
+
+  ::selection {
+    background: rgba($dark-accent, 0.35);
+    color: $dark-text;
+  }
+
+  /* Links */
+  a,
+  a:visited {
+    color: $dark-link;
+    text-decoration-color: rgba($dark-link, 0.4);
+  }
+
+  a:hover {
+    color: lighten($dark-link, 8%);
+  }
+
+  /* Headings */
+  h1, h2, h3, h4, h5, h6,
+  .page__title,
+  .author__name,
+  .archive__item-title a,
+  .cv-entry h3,
+  .cv-meta .cv-org {
+    color: $dark-heading;
+  }
+
+  .archive__item-title a:hover,
+  .author__urls a:hover {
+    color: $dark-accent;
+  }
+
+  .author__bio,
+  .cv-thesis strong {
+    color: $dark-link;
+  }
+
+  .page__content h1,
+  .archive > h1:not(.page__title) {
+    border-bottom-color: $dark-border;
+  }
+
+  .page__content h2 {
+    border-bottom-color: $dark-border;
+  }
+
+  /* Secondary text */
+  .page__meta,
+  .comment__date,
+  .archive__subtitle,
+  .archive__item-excerpt,
+  .footnote,
+  .footnotes,
+  .toc,
+  .toc__menu a,
+  .pagination li a,
+  .page__content figure figcaption,
+  .archive figure figcaption {
+    color: $dark-muted;
+  }
+
+  .archive__subtitle,
+  .list__item .archive__item,
+  .page__share,
+  .page__related,
+  .page__comments-title,
+  .feature__wrapper,
+  .nav__sub-title,
+  .modal__actions {
+    border-color: $dark-border;
+  }
+
+  hr {
+    background: linear-gradient(90deg, $dark-accent, $dark-header-start, rgba($dark-header-start, 0));
+  }
+
+  blockquote {
+    background: $dark-card;
+    border-left-color: $dark-accent;
+  }
+
+  /* Masthead and footer: deep plaster */
+  .masthead {
+    background: linear-gradient(120deg, $dark-header-start 0%, $dark-header-end 100%);
+    box-shadow: 0 2px 12px rgba(#000, 0.35);
+  }
+
+  .greedy-nav a,
+  .greedy-nav a:visited {
+    color: $dark-header-text;
+  }
+
+  .greedy-nav a:hover {
+    color: $dark-link;
+  }
+
+  .greedy-nav .visible-links a:before {
+    background: $dark-link;
+  }
+
+  .greedy-nav .hidden-links {
+    background: $dark-card;
+    border-color: $dark-border;
+
+    &:before {
+      border-color: $dark-border transparent;
+    }
+
+    &:after {
+      border-color: $dark-card transparent;
+    }
+
+    li {
+      border-bottom-color: $dark-border;
+    }
+
+    a {
+      color: $dark-heading;
+
+      &:hover {
+        color: $dark-link;
+      }
+    }
+  }
+
+  .theme-toggle {
+    border-color: rgba($dark-header-text, 0.3);
+    background: rgba(#000, 0.2);
+    color: $dark-header-text;
+
+    &:hover,
+    &:focus-visible {
+      background: rgba(#000, 0.35);
+      color: $dark-link;
+    }
+
+    .theme-toggle__sun {
+      display: block;
+    }
+
+    .theme-toggle__moon {
+      display: none;
+    }
+  }
+
+  .page__footer {
+    background: linear-gradient(120deg, $dark-header-end 0%, $dark-header-start 100%);
+    color: rgba($dark-header-text, 0.8);
+
+    a,
+    a:visited {
+      color: $dark-header-text;
+    }
+
+    a:hover {
+      color: $dark-link;
+    }
+
+    .fas,
+    .fab,
+    .far,
+    .fal,
+    .fa,
+    .page__footer-follow .fa,
+    .page__footer-follow .fab,
+    .page__footer-follow .fas {
+      color: $dark-link;
+    }
+  }
+
+  /* Sidebar */
+  .author__avatar img {
+    border-color: $dark-background;
+    box-shadow: 0 0 0 3px $dark-header-start, 0 6px 18px rgba(#000, 0.4);
+  }
+
+  .author__urls {
+    .fa, .fas, .fab, .ai {
+      color: $dark-link;
+    }
+  }
+
+  /* The sidebar links drop down on a panel on small screens */
+  .author__urls.social-icons {
+    background: $dark-card;
+    border-color: $dark-border;
+
+    &:before {
+      border-color: $dark-border transparent;
+    }
+
+    &:after {
+      border-color: $dark-card transparent;
+    }
+
+    @include breakpoint($large) {
+      background: transparent;
+    }
+  }
+
+  /* Cards, figures and the CV */
+  .page__content figure,
+  .archive figure,
+  .cv-entry {
+    background: $dark-card;
+    border-color: $dark-border;
+    border-left-color: $dark-accent;
+    box-shadow: 0 4px 18px rgba(#000, 0.25);
+  }
+
+  .page__content figure,
+  .archive figure {
+    border-left-color: $dark-border;
+  }
+
+  .cv-entry li::marker {
+    color: $dark-accent;
+  }
+
+  .archive > h2#work-experience,
+  .archive > h2#education {
+    color: #fff;
+    background: linear-gradient(110deg, $dark-banner-start 0%, $dark-banner-end 100%);
+  }
+
+  .cv-meta .cv-date {
+    background: $dark-date-background;
+    color: $dark-date-text;
+  }
+
+  .cv-tag {
+    background: $dark-tag-background;
+    color: $dark-tag-text;
+  }
+
+  /* Tables */
+  table,
+  thead,
+  th,
+  td {
+    border-color: $dark-border;
+  }
+
+  thead {
+    background-color: $dark-card;
+  }
+
+  /* Code */
+  p > code,
+  a > code,
+  li > code,
+  figcaption > code,
+  td > code,
+  .notice code {
+    background: $dark-code-background;
+    border-color: $dark-border;
+    color: $dark-text;
+  }
+
+  div.highlighter-rouge,
+  figure.highlight {
+    background-color: $dark-code-background;
+    border-color: $dark-border;
+
+    &:before {
+      background-color: $dark-border;
+      color: $dark-muted;
+    }
+  }
+
+  /* Table of contents, pagination and tags */
+  .toc {
+    background-color: $dark-card;
+    border-color: $dark-border;
+  }
+
+  .toc__menu a {
+    border-bottom-color: $dark-border;
+
+    &:hover {
+      color: $dark-text;
+      background: $dark-border;
+    }
+  }
+
+  .pagination li a,
+  .pagination--pager,
+  .page__taxonomy-item {
+    border-color: $dark-border;
+  }
+
+  .btn--inverse {
+    background-color: $dark-card;
+    border-color: $dark-border !important;
+    color: $dark-text !important;
+  }
+
+  /* Forms */
+  input,
+  textarea,
+  select {
+    background-color: $dark-card;
+    color: $dark-text;
+    border-color: $dark-border;
+  }
+
+  .modal,
+  .page__comments-form {
+    background: $dark-card;
+    border-color: $dark-border;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) {
+    @include dark-theme;
+  }
+}
+
+html[data-theme="dark"] {
+  @include dark-theme;
+}

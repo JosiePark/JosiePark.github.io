@@ -89,6 +89,27 @@ $date-label-background      : $eucalyptus-tint;
 $date-label-text            : $eucalyptus-deep;
 $tag-background             : $plaster-tint;
 $tag-text                   : $plaster-deep;
+
+/* Dark mode: the same plaster and eucalyptus on a warm charcoal. Used by the
+   dark-theme mixin in _custom.scss. Text contrast is 6:1 or more throughout. */
+$dark-background            : #221E1D; // warm charcoal, not black
+$dark-card                  : #2C2725; // cards and figure frames
+$dark-border                : #3E3734; // hairlines and table rules
+$dark-code-background       : #2A2524;
+$dark-text                  : #ECE4DC; // body text, 13:1
+$dark-muted                 : #B3A8A0; // captions and meta, 7:1
+$dark-heading               : #A3C7C0; // light eucalyptus headings, 9:1
+$dark-accent                : $eucalyptus; // underlines, card edges, markers
+$dark-link                  : #E8B9AA; // light plaster links, 9:1
+$dark-header-start          : #4B3631; // deep plaster header and footer
+$dark-header-end            : #3A2D2A;
+$dark-header-text           : #F3E3DB;
+$dark-banner-start          : $eucalyptus-deep;
+$dark-banner-end            : #4B6F6A;
+$dark-date-background       : #2F4441;
+$dark-date-text             : #BFDCD6;
+$dark-tag-background        : #4A3530;
+$dark-tag-text              : #F0C6B8;
 $success-color              : #62c462;
 $warning-color              : #f89406;
 $danger-color               : #ee5f5b;
