@@ -1,6 +1,7 @@
 /* ==========================================================================
    CUSTOM STYLING
-   Ocean-inspired colour scheme layered on top of the base theme.
+   Plaster and eucalyptus colour scheme layered on top of the base theme.
+   Colours are set in _variables.scss.
    ========================================================================== */
 
 /* Base
@@ -37,7 +38,7 @@ h3 {
 hr {
   height: 3px;
   border: 0;
-  background: linear-gradient(90deg, $primary-color, $accent-color, rgba($accent-color, 0));
+  background: linear-gradient(90deg, $accent-color, $plaster, rgba($plaster, 0));
   border-radius: 2px;
   margin: 2.5em 0;
 }
@@ -50,9 +51,9 @@ hr {
    ========================================================================== */
 
 .masthead {
-  background: linear-gradient(120deg, darken($primary-color, 6%) 0%, $primary-color 55%, $gradient-end 100%);
+  background: linear-gradient(120deg, $header-start 0%, $header-end 100%);
   border-bottom: 0;
-  box-shadow: 0 2px 12px rgba($primary-color, 0.25);
+  box-shadow: 0 2px 12px rgba($header-text, 0.12);
 }
 
 .greedy-nav {
@@ -63,7 +64,7 @@ hr {
   }
 
   .visible-links a:before {
-    background: $accent-color;
+    background: $plaster-deep;
     border-radius: 2px;
   }
 
@@ -99,7 +100,7 @@ hr {
   object-position: center 20%;
   padding: 0;
   border: 3px solid #fff;
-  box-shadow: 0 0 0 3px $accent-color, 0 6px 18px rgba($primary-color, 0.2);
+  box-shadow: 0 0 0 3px $plaster, 0 6px 18px rgba($header-text, 0.15);
 }
 
 .author__name {
@@ -122,7 +123,7 @@ hr {
   }
 
   .fa, .fas, .fab, .ai {
-    color: $accent-color;
+    color: $plaster-deep;
   }
 }
 
@@ -147,7 +148,7 @@ hr {
   }
 }
 
-/* Main section headings get a soft teal marker */
+/* Main section headings get a eucalyptus marker */
 .page__content h2,
 .archive > h2 {
   padding-left: 0.6em;
@@ -176,7 +177,7 @@ blockquote {
 .archive figure {
   margin: 2em 0;
   padding: 0.75em;
-  background: #fff;
+  background: $card;
   border: 1px solid rgba($primary-color, 0.08);
   border-radius: 10px;
   box-shadow: 0 4px 18px rgba($primary-color, 0.08);
@@ -230,18 +231,18 @@ blockquote {
    ========================================================================== */
 
 .page__footer {
-  background: $primary-color;
+  background: linear-gradient(120deg, $header-end 0%, $header-start 100%);
   border-top: 0;
-  color: rgba(#fff, 0.75);
+  color: rgba($header-text, 0.8);
 
   a:hover {
-    color: $hover-highlight;
+    color: $plaster-deep;
   }
 
   .page__footer-follow .fa,
   .page__footer-follow .fab,
   .page__footer-follow .fas {
-    color: $hover-highlight;
+    color: $plaster-deep;
   }
 }
 
@@ -257,7 +258,7 @@ blockquote {
   border-radius: 8px;
   color: #fff;
   font-size: $type-size-4;
-  background: linear-gradient(110deg, $primary-color 0%, $gradient-end 100%);
+  background: linear-gradient(110deg, $banner-start 0%, $banner-end 100%);
 }
 
 /* One card per role or qualification */
@@ -265,7 +266,7 @@ blockquote {
   position: relative;
   margin: 1.25em 0;
   padding: 1.1em 1.4em 0.6em 1.6em;
-  background: #fff;
+  background: $card;
   border: 1px solid rgba($primary-color, 0.08);
   border-left: 4px solid $accent-color;
   border-radius: 8px;
@@ -322,8 +323,8 @@ blockquote {
   margin: 0 0 0.6em;
   padding: 0.2em 0.75em;
   border-radius: 6px;
-  background: rgba($primary-color, 0.07);
-  color: $primary-color;
+  background: $tag-background;
+  color: $tag-text;
   font-size: 0.9em;
   font-weight: 600;
 }

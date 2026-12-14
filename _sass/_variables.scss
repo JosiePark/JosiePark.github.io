@@ -57,32 +57,38 @@ $body-color                 : #fff;
 $background-color           : #fff;
 $code-background-color      : #fafafa;
 $code-background-color-dark : $light-gray;
-$text-color                 : #2b2226; // ink, from the no-black-boxes palette
+$text-color                 : #2E2A28; // warm ink
 $border-color               : $lighter-gray;
 
-/* Palette shared with the no-black-boxes notes site
-   (github.com/JosiePark/no-black-boxes, src/noblackbox/plotting.py) */
-$rose-deep                  : #9d3d62; // links and headings
-$rose                       : #d26088;
-$rose-tint                  : #fce8ef;
-$blush                      : #fbf3f5;
-$ink                        : #2b2226;
-$muted                      : #6b5e63;
-$grid                       : #ece4e6;
-$cornflower                 : #4493d0;
-$cornflower-tint            : #e8f2fb;
+/* "Plaster and eucalyptus" palette: plaster pink with its complementary
+   eucalyptus green, on a warm beige background */
+$plaster                    : #DDB3A6; // plaster pink: header (left)
+$plaster-soft               : #EED5CB; // header (right) and footer
+$plaster-deep               : #9A5444; // links: plaster pink readable as text
+$plaster-tint               : #F8E9E3;
+$eucalyptus-deep            : #3B5B57; // headings
+$eucalyptus                 : #7FA39D; // underlines, card edges, bullet markers
+$eucalyptus-tint            : #E4EEEC;
+$beige                      : #F7F1E8; // page background
+$card                       : #FFFCF7; // cards and figure frames
+$plum-ink                   : #3A2530; // text on the pink header and footer
 
 /* Roles: change these to re-colour the site */
-$primary-color              : $rose-deep;
-$accent-color               : $rose;
-$accent-dark                : $rose-deep;      // accent colour used for text
-$accent-light               : $rose-tint;
-$page-background            : $blush;
-$gradient-end               : $rose;           // right-hand end of header and CV banners
-$hover-highlight            : $rose-tint;      // link hover on dark backgrounds
-$subheading-color           : mix($rose-deep, $muted, 80%);
-$date-label-background      : $cornflower-tint;
-$date-label-text            : darken($cornflower, 18%);
+$primary-color              : $eucalyptus-deep;      // headings
+$accent-color               : $eucalyptus;           // highlights
+$accent-dark                : $plaster-deep;      // pink used for text
+$accent-light               : $plaster-tint;
+$page-background            : $beige;
+$header-start               : $plaster;
+$header-end                 : $plaster-soft;
+$header-text                : $plum-ink;
+$subheading-color           : $eucalyptus-deep;
+$banner-start               : $eucalyptus-deep;      // CV section banners
+$banner-end                 : mix($eucalyptus-deep, $eucalyptus, 55%);
+$date-label-background      : $eucalyptus-tint;
+$date-label-text            : $eucalyptus-deep;
+$tag-background             : $plaster-tint;
+$tag-text                   : $plaster-deep;
 $success-color              : #62c462;
 $warning-color              : #f89406;
 $danger-color               : #ee5f5b;
@@ -115,8 +121,8 @@ $xing-color                 : #006567;
 $link-color                 : $accent-dark;
 $link-color-hover           : mix(#000, $link-color, 25%);
 $link-color-visited         : mix(#fff, $link-color, 25%);
-$masthead-link-color        : #ffffff;
-$masthead-link-color-hover  : $hover-highlight;
+$masthead-link-color        : #3A2530; // plum ink, on the pink header
+$masthead-link-color-hover  : $plaster-deep;
 
 
 /*
